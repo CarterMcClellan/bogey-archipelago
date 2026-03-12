@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Bogey Archipelago</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Three.js canvas inserted here by renderer -->
+        <button id="music-btn" class="music-toggle" title="Toggle Music (M)">♪ OFF</button>
+
+        <!-- Title Screen -->
+        <div id="title-screen" class="screen">
+            <div class="title-content">
+                <div class="island-row">
+                    <canvas class="bird bird-1" id="bird-1" width="9" height="5"></canvas>
+                    <div class="island-wrapper">
+                        <div class="wave-container">
+                            <div class="wave w1"></div>
+                            <div class="wave w2"></div>
+                            <div class="wave w3"></div>
+                        </div>
+                        <canvas id="island-art" width="16" height="14"></canvas>
+                    </div>
+                    <div class="bird-flock-right">
+                        <canvas class="bird bird-2" id="bird-2" width="9" height="5"></canvas>
+                        <canvas class="bird bird-3" id="bird-3" width="9" height="5"></canvas>
+                    </div>
+                </div>
+                <h1>Bogey Archipelago</h1>
+                <p class="subtitle">A daily mini-golf puzzle</p>
+                <p class="tap-prompt pulse">Tap to play</p>
+                <p class="date-line" id="date-line"></p>
+            </div>
+        </div>
+
+        <!-- Overview Screen -->
+        <div id="overview-screen" class="screen hidden">
+            <div class="overview-top">
+                <h2>Course Overview</h2>
+                <p id="overview-par"></p>
+            </div>
+            <div class="overview-bottom">
+                <button id="shuffle-btn" class="btn btn-outline">Shuffle Course <kbd class="key-hint">R</kbd></button>
+                <p class="tap-prompt pulse">Tap to start</p>
+            </div>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud" class="hidden">
+            <div class="hud-top">
+                <span id="hud-stroke">Stroke: 0</span>
+                <span id="hud-holes">Holes: 0/5</span>
+                <span id="hud-total">Total: 0</span>
+            </div>
+            <div class="hud-bottom">
+                <div id="club-info"></div>
+                <div class="club-selector">
+                    <button class="club-btn selected" data-club="driver" style="--club-color:#e74c3c">D</button>
+                    <button class="club-btn" data-club="wedge" style="--club-color:#f39c12">W</button>
+                    <button class="club-btn" data-club="putter" style="--club-color:#3498db">P</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hole Complete Popup -->
+        <div id="hole-complete" class="screen hidden">
+            <div class="popup">
+                <h2 id="popup-hole-name"></h2>
+                <p id="popup-result"></p>
+                <p id="popup-detail"></p>
+            </div>
+        </div>
+
+        <!-- Round Complete -->
+        <div id="round-complete" class="screen hidden">
+            <div class="scorecard">
+                <h1>Round Complete!</h1>
+                <p id="final-score"></p>
+                <div id="score-rows"></div>
+                <div class="scorecard-buttons">
+                    <button id="share-btn" class="btn btn-accent">Share Score</button>
+                    <button id="again-btn" class="btn btn-outline">Play Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/utils/BufferGeometryUtils.js"></script>
+    <script src="js/constants.js"></script>
+    <script src="js/seededrandom.js"></script>
+    <script src="js/clubs.js"></script>
+    <script src="js/course.js"></script>
+    <script src="js/coursegen.js"></script>
+    <script src="js/gamestate.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/physics.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
