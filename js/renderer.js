@@ -233,10 +233,9 @@ const Renderer3D = {
                 if (influence > 0.22) {
                     // On the island
                     this.heightData[idx] = BASE_LEVEL;
-                    const stripe = Math.floor(gx / 70) % 2 === 0;
-                    colors[ci] = stripe ? grassR : grassDR;
-                    colors[ci + 1] = stripe ? grassG : grassDG;
-                    colors[ci + 2] = stripe ? grassB : grassDB;
+                    colors[ci] = grassDR;
+                    colors[ci + 1] = grassDG;
+                    colors[ci + 2] = grassDB;
                 } else if (influence > 0.05) {
                     // Island cliff edge — cosine curve for smooth transition
                     const t = (influence - 0.05) / 0.17;
@@ -375,11 +374,10 @@ const Renderer3D = {
                 if (dist < radius) {
                     // Flat top
                     this.heightData[idx] = Math.max(this.heightData[idx], height);
-                    const stripe = Math.floor(gx / 70) % 2 === 0;
                     const ci = idx * 3;
-                    colors[ci] = stripe ? cr1 : cr2;
-                    colors[ci + 1] = stripe ? cg1 : cg2;
-                    colors[ci + 2] = stripe ? cb1 : cb2;
+                    colors[ci] = cr2;
+                    colors[ci + 1] = cg2;
+                    colors[ci + 2] = cb2;
                 } else if (dist < outer) {
                     // Smooth cliff edge (cosine-squared falloff for even height distribution)
                     const t = (dist - radius) / edgeWidth;
@@ -426,11 +424,7 @@ const Renderer3D = {
 
                 if (segDist < halfWidth) {
                     this.heightData[idx] = Math.max(this.heightData[idx], height);
-                    const stripe = Math.floor(gx / 70) % 2 === 0;
-                    const ci = idx * 3;
-                    colors[ci] = stripe ? cr1 : cr2;
-                    colors[ci + 1] = stripe ? cg1 : cg2;
-                    colors[ci + 2] = stripe ? cb1 : cb2;
+                    // Don't override colors — let base island color show through
                 } else if (segDist < halfWidth + edgeWidth) {
                     const et = (segDist - halfWidth) / edgeWidth;
                     const cos_et = Math.cos(et * Math.PI * 0.5);
